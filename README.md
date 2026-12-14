@@ -12,3 +12,7 @@
 2. Course — COMP120
 3. Project — Finals
 4. Goal — Help students plan their study time when deadlines overlap.
+
+## Example
+
+If a math quiz is due on Tuesday and a Python lab is due on Friday, the quiz appears first. Mark it Done to focus on the lab.
