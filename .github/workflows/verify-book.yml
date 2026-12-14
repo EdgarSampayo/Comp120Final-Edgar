@@ -18,3 +18,41 @@ jobs:
           git submodule update --init python-book
           git submodule status
           ls python-book | head -15
+      - name: Check Git setup and README changes
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -e
+          mkdir Comp120Final-Edgar
+          cd Comp120Final-Edgar
+          git init -b main
+          git config user.name "COMP120 Git practice"
+          git config user.email "practice@example.invalid"
+          git status -sb
+          head -n 7 "$GITHUB_WORKSPACE/README.md" > README.md
+          cat README.md
+          sed -n '8,14p' "$GITHUB_WORKSPACE/README.md" >> README.md
+          tail -n 6 README.md
+          git add README.md
+          git commit -m "Describe dashboard features and Centennial College project details"
+          sed -n '15,$p' "$GITHUB_WORKSPACE/README.md" >> README.md
+          git add README.md
+          git commit -m "Add a study schedule example to the README"
+          git switch -c feature/add-contact-info
+          git branch
+          git log --oneline
+      - name: Compare amend and revert in the temporary repository
+        working-directory: ${{ runner.temp }}
+        run: |
+          cd Comp120Final-Edgar
+          echo "Contcat" > note.txt
+          git add note.txt
+          git commit -m "Add a note"
+          echo "Contact" > note.txt
+          git add note.txt
+          git commit --amend --no-edit
+          cat note.txt
+          echo "Wrong change" >> note.txt
+          git commit -am "Append incorrect line"
+          git revert --no-edit HEAD
+          git log -3 --oneline
+          cat note.txt
