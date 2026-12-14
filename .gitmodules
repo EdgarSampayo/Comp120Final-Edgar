@@ -1,0 +1,3 @@
+[submodule "python-book"]
+	path = python-book
+	url = https://github.com/AllenDowney/ThinkPython2.git
